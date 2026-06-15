@@ -1,0 +1,97 @@
+🛠️ 第一步：安装 FVM
+
+首先，你需要在电脑上安装 FVM 这个管理工具。
+
+    打开终端（Windows 用 PowerShell 或 CMD，macOS 用“终端”）。
+
+    运行安装命令：
+    bash
+
+    dart pub global activate fvm
+
+    注意：这个命令要求你的电脑上已经安装了 Dart SDK。既然你已经在用 Flutter 进行开发，说明环境是满足的。
+
+    配置环境变量（通常自动完成，但建议检查一下）
+    安装完成后，终端会提示你将一个路径添加到系统变量中。如果之后你发现 fvm 命令找不到，可以按下面的方法手动添加：
+
+        Windows: 将 %LOCALAPPDATA%\Pub\Cache\bin 添加到系统 PATH 环境变量。
+
+        macOS / Linux: 将 $HOME/.pub-cache/bin 添加到 PATH。
+
+    验证安装：
+    在终端输入以下命令，如果正常显示版本号，就说明安装成功了。
+    bash
+
+    fvm --version
+
+📦 第二步：安装所需的两个 Flutter 版本
+
+你需要把新版本（例如最新的 3.41.x）和你当前项目正在用的老版本（3.35.7）都安装好。
+
+    查看可用版本（可选）：
+    你可以看看 Flutter 官方发布了哪些版本。
+    bash
+
+    fvm releases
+
+    安装最新稳定版：
+    终端运行：
+    bash
+
+    fvm install stable
+
+    安装 Flutter 3.35.7：
+    终端运行：
+    bash
+
+    fvm install 3.35.7
+
+    等待两个版本都下载完成即可。FVM 会优雅地管理这些版本，不会对系统造成任何影响。
+
+💻 第三步：将不同版本绑定到不同项目
+
+这是最核心的一步，让 Android Studio 里的每个项目都能“认准”自己的 Flutter 版本。
+
+    方法一：最简单，命令行操作（推荐）
+
+        打开终端，进入到你想要指定版本的那个项目根目录下。
+
+        运行绑定命令。例如，你想让当前项目使用 3.35.7 这个版本：
+        bash
+
+        fvm use 3.35.7 --force
+
+        这条命令执行后，FVM 会自动在当前项目根目录下生成一个 .fvm 文件夹和一个 fvm_config.json 文件，并且会自动配置好 Android Studio 的项目设置，无需你手动操作。你可以到 Android Studio 里，依次进入 File > Settings > Languages & Frameworks > Flutter，会发现 SDK 路径已经被自动指向 .fvm 里的版本了。
+
+    方法二：手动在 Android Studio 里配置
+    如果你喜欢手动操作，也可以在 Android Studio 里为每个项目指定 SDK 路径：
+
+        在 Android Studio 中打开你的项目。
+
+        进入 File > Settings > Languages & Frameworks > Flutter。
+
+        在 Flutter SDK path 一栏，浏览并选择到你用 FVM 管理起来的那个特定版本的文件夹。它的路径通常在你的用户目录下，结构类似：/Users/你的用户名/fvm/versions/3.35.7。
+
+💡 第四步：日常使用与常用命令
+
+配置好之后，你的日常使用会非常顺畅：
+
+    在 Android Studio 中：
+    你完全不需要做任何特殊操作，直接像往常一样 Run 或 Debug 你的项目即可。IDE 会自动调用该项目绑定的 Flutter 版本。
+
+    在终端中（命令行）：
+    FVM 管理的项目，不能直接使用 flutter 命令，而要用 fvm flutter 替代。例如：
+
+        获取依赖：fvm flutter pub get
+
+        运行项目：fvm flutter run
+
+        检查环境：fvm flutter doctor
+
+    其他常用 FVM 命令：
+
+        fvm list：查看你本地安装的所有 Flutter 版本。
+
+        fvm use <版本号>：为当前项目切换/绑定另一个已安装的版本。
+
+        fvm remove <版本号>：删除一个不再需要的 Flutter 版本。
